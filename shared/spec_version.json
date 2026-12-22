@@ -1,0 +1,13 @@
+{
+  "spec_version": "bizai-rail-v2026.12.22",
+  "fixture_count": 64,
+  "engines": ["typescript", "python"],
+  "categories": {
+    "agentic_pipeline": 16,
+    "tabulate": 12,
+    "confidence_triage": 12,
+    "gef_ranking": 10,
+    "upgrade_gate": 8,
+    "zero_retention_envelope": 6
+  }
+}
