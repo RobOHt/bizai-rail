@@ -410,7 +410,9 @@ DOMAIN_BLUEPRINTS: Dict[str, Dict[str, Any]] = {
 def compile_design_workflow(prompt: str) -> Dict[str, Any]:
     p = prompt.lower()
     domain = "westinghouse_nuclear_po"
-    if any(k in p for k in ("aegis", "endorsement", "lloyd", "underwrit", "policy")):
+    if any(k in p for k in ("westinghouse", "nuclear", "asme", "10 cfr", "pedigree")):
+        domain = "westinghouse_nuclear_po"
+    elif any(k in p for k in ("aegis", "endorsement", "lloyd", "underwrit", "policy")):
         domain = "aegis_policy_endorsement"
     elif any(k in p for k in ("cmg", "mortgage", "loan estimate", "purchase advice", "trid")):
         domain = "cmg_mortgage_bundle"

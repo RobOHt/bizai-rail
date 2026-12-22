@@ -279,14 +279,14 @@ export const TABULATE_PRESETS: TabulatePreset[] = [
       '--------------------------------------------------------------------',
       'InvLn#,Primary Mortgagor,Settle Dt,UPB ($),Note Rate %,Loan_Stat,Investor Pool',
       'LN-CMG-1001,Elena M. Alvarez,01/15/26,"$485,000.00",6.375%,FUNDED,FNMA-30YR',
-      'LN-CMG-1002,Marcus T. Cho,Feb 3, 2026,USD 362500.50,6.250%,FUNDED,FNMA-30YR',
+      'LN-CMG-1002,Marcus T. Cho,"Feb 3, 2026",USD 362500.50,6.250%,FUNDED,FNMA-30YR',
       'LN-CMG-1003,Priya Subramanian,14-Mar-2026,"$612,750.00",6.125%,LOCKED,FHLMC-30YR',
       'LN-CMG-1004,David K. Thornton,2026/04/02,"$294,400.25",6.500%,FUNDED,GNMA-30YR',
       'Subtotal Page 1,,,"$1,754,650.75",,,',
       'InvLn#,Primary Mortgagor,Settle Dt,UPB ($),Note Rate %,Loan_Stat,Investor Pool',
       'LN-CMG-1005,Sophia Lindholm,04/19/26,"$518,900.00",6.000%,FUNDED,FNMA-30YR',
       'LN-CMG-1002,Marcus T. Cho (Duplicate),02/03/26,"$362,500.50",6.250%,FUNDED,FNMA-30YR',
-      'LN-CMG-1006,Hector Ramirez,May 8, 2026,"$410,000.00",6.625%,PURCHASED,FHLMC-30YR',
+      'LN-CMG-1006,Hector Ramirez,"May 8, 2026","$410,000.00",6.625%,PURCHASED,FHLMC-30YR',
       'LN-CMG-1007,Claire Beaulieu,22-May-2026,($14,250.00),6.125%,ADJUSTMENT,FNMA-30YR',
       'LN-CMG-1008,Naomi Okafor,06/11/26,"$539,800.00",6.250%,FUNDED,FNMA-30YR',
       'LN-CMG-BAD9,Malformed Date Row,TBD-PENDING,"$220,000.00",6.500%,HOLD,FNMA-30YR',
@@ -302,7 +302,7 @@ export const TABULATE_PRESETS: TabulatePreset[] = [
       'Broker: Marsh Specialty Energy | Currency: USD',
       'UMR,Insured Location,Inception Date,TIV ($),Deductible %,Coverage Status,Territory',
       'AEG-LOC-001,Houston Gulf Substation,01/01/26,"$18,500,000.00",1.50%,BOUND,US-TX',
-      'AEG-LOC-002,Baton Rouge Switchyard,Jan 15, 2026,"$12,250,000.00",1.25%,BOUND,US-LA',
+      'AEG-LOC-002,Baton Rouge Switchyard,"Jan 15, 2026","$12,250,000.00",1.25%,BOUND,US-LA',
       'AEG-LOC-003,Corpus Christi Compressor,01-Feb-2026,USD 9400000.00,2.00%,BOUND,US-TX',
       'Subtotal Region South,,,"$40,150,000.00",,,',
       'UMR,Insured Location,Inception Date,TIV ($),Deductible %,Coverage Status,Territory',
@@ -321,7 +321,7 @@ export const TABULATE_PRESETS: TabulatePreset[] = [
       'Plant Site: Vogtle Unit 4 | QA Program: 10 CFR 50 Appendix B',
       'Part Number,Part Description,Need By Date,Extended Price,Discount %,QA Class',
       'WEC-RCP-901,Reactor Coolant Seal Cartridge,2027-03-15,"$245,000.00",0.0%,SAFETY-1',
-      'WEC-GSK-442,Inconel Pressure Boundary Gasket,Mar 15, 2027,"$92,500.00",0.0%,SAFETY-1',
+      'WEC-GSK-442,Inconel Pressure Boundary Gasket,"Mar 15, 2027","$92,500.00",0.0%,SAFETY-1',
       'WEC-BLT-118,ASME SA-193 Stud & Nut Assembly,15-Mar-2027,"$75,000.00",0.0%,SAFETY-1',
       'Subtotal Safety-Related,,,"$412,500.00",,,',
       'Part Number,Part Description,Need By Date,Extended Price,Discount %,QA Class',
@@ -363,7 +363,7 @@ export function generateStress5000Csv(): string {
     if (i % 4 === 0) {
       dateStr = `${String(moIdx + 1).padStart(2, '0')}/${String(day).padStart(2, '0')}/26`;
     } else if (i % 4 === 1) {
-      dateStr = `${months[moIdx]} ${day}, 2026`;
+      dateStr = `"${months[moIdx]} ${day}, 2026"`;
     } else if (i % 4 === 2) {
       dateStr = `${String(day).padStart(2, '0')}-${months[moIdx]}-2026`;
     } else {

@@ -26,9 +26,9 @@ import {
 import type { GefRankingInput, UpgradeGateInput } from '../engine/types';
 
 const LABEL_OFFSETS: Record<string, { dx: number; dy: number; anchor: 'start' | 'end' }> = {
-  'bedrock-claude-sonnet-4': { dx: -8, dy: -10, anchor: 'end' },
-  'vertex-gemini-2.5-pro': { dx: -8, dy: -10, anchor: 'end' },
-  'azure-gpt-4o': { dx: -8, dy: 16, anchor: 'end' },
+  'bedrock-claude-sonnet-4': { dx: -16, dy: -12, anchor: 'end' },
+  'vertex-gemini-2.5-pro': { dx: -10, dy: -10, anchor: 'end' },
+  'azure-gpt-4o': { dx: -10, dy: 16, anchor: 'end' },
   'bedrock-claude-haiku-4': { dx: 10, dy: -8, anchor: 'start' },
   'byom-vpc-qwen-72b': { dx: 10, dy: 4, anchor: 'start' },
   'bedrock-llama-3.3-70b': { dx: 10, dy: 14, anchor: 'start' },
@@ -108,9 +108,18 @@ export default function GefTab() {
   const yForAcc = (bps: number) => padT + plotH - ((bps - 8700) / (9800 - 8700)) * plotH;
 
   const paretoFrontierPoints = useMemo(() => {
-    return gefResult.ranked_models
-      .filter((m) => m.pareto_optimal)
-      .sort((a, b) => a.cost_per_1k_cents - b.cost_per_1k_cents)
+    const byCost = [...gefResult.ranked_models].sort(
+      (a, b) => a.cost_per_1k_cents - b.cost_per_1k_cents || b.accuracy_bps - a.accuracy_bps
+    );
+    const frontier2d: typeof byCost = [];
+    let bestAcc = -1;
+    for (const m of byCost) {
+      if (m.accuracy_bps > bestAcc) {
+        frontier2d.push(m);
+        bestAcc = m.accuracy_bps;
+      }
+    }
+    return frontier2d
       .map((m) => `${xForCost(m.cost_per_1k_cents).toFixed(1)},${yForAcc(m.accuracy_bps).toFixed(1)}`)
       .join(' ');
   }, [gefResult.ranked_models]);

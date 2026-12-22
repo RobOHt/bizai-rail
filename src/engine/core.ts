@@ -373,7 +373,9 @@ const DOMAIN_BLUEPRINTS: Record<BizAIDomain, Omit<DesignWorkflowBlueprint, 'prom
 export function compileDesignWorkflow(prompt: string): DesignWorkflowBlueprint {
   const p = prompt.toLowerCase();
   let domain: BizAIDomain = 'westinghouse_nuclear_po';
-  if (p.includes('aegis') || p.includes('endorsement') || p.includes('lloyd') || p.includes('underwrit') || p.includes('policy')) {
+  if (p.includes('westinghouse') || p.includes('nuclear') || p.includes('asme') || p.includes('10 cfr') || p.includes('pedigree')) {
+    domain = 'westinghouse_nuclear_po';
+  } else if (p.includes('aegis') || p.includes('endorsement') || p.includes('lloyd') || p.includes('underwrit') || p.includes('policy')) {
     domain = 'aegis_policy_endorsement';
   } else if (p.includes('cmg') || p.includes('mortgage') || p.includes('loan estimate') || p.includes('purchase advice') || p.includes('trid')) {
     domain = 'cmg_mortgage_bundle';
